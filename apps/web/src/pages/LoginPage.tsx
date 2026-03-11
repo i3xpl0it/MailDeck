@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Mail } from "lucide-react";
+import { Mail, ArrowRight } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 
 export function LoginPage() {
@@ -26,51 +26,61 @@ export function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted/30 px-4">
-      <div className="w-full max-w-sm space-y-6">
+    <div className="flex min-h-screen items-center justify-center px-4" style={{ backgroundColor: "var(--bg-base)" }}>
+      {/* Background glow */}
+      <div className="pointer-events-none fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ width: "600px", height: "600px", background: "radial-gradient(circle, rgba(124, 58, 237, 0.06) 0%, transparent 70%)" }} />
+
+      <div className="relative w-full max-w-sm space-y-8 animate-fade-in">
         <div className="text-center">
-          <Link to="/" className="inline-flex items-center gap-2">
-            <Mail className="h-8 w-8 text-primary" />
-            <span className="text-2xl font-bold">MailDeck</span>
+          <Link to="/" className="inline-flex items-center gap-2.5">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ background: "var(--accent-gradient)" }}>
+              <Mail className="h-5 w-5 text-white" />
+            </div>
+            <span className="text-2xl font-bold" style={{ color: "var(--text-primary)" }}>MailDeck</span>
           </Link>
-          <p className="mt-2 text-sm text-muted-foreground">Sign in to your account</p>
+          <p className="mt-3 text-sm" style={{ color: "var(--text-secondary)" }}>Sign in to your account</p>
         </div>
-        <form onSubmit={handleSubmit} className="space-y-4 rounded-lg border bg-card p-6 shadow-sm">
-          {error && <div className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</div>}
+
+        <form onSubmit={handleSubmit} className="card-luxe space-y-5 p-6">
+          {error && (
+            <div className="rounded-lg px-4 py-2.5 text-sm" style={{ background: "rgba(239, 68, 68, 0.10)", border: "1px solid rgba(239, 68, 68, 0.20)", color: "var(--danger)" }}>
+              {error}
+            </div>
+          )}
           <div>
-            <label htmlFor="email" className="text-sm font-medium">Email</label>
+            <label htmlFor="email" className="text-sm font-medium" style={{ color: "var(--text-secondary)" }}>Email</label>
             <input
               id="email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="mt-1 w-full rounded-lg border bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary"
+              className="input-luxe mt-1.5"
               placeholder="you@example.com"
             />
           </div>
           <div>
-            <label htmlFor="password" className="text-sm font-medium">Password</label>
+            <label htmlFor="password" className="text-sm font-medium" style={{ color: "var(--text-secondary)" }}>Password</label>
             <input
               id="password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="mt-1 w-full rounded-lg border bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary"
+              className="input-luxe mt-1.5"
               placeholder="Your password"
             />
           </div>
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-lg bg-primary py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50"
-          >
-            {loading ? "Signing in..." : "Sign In"}
+          <button type="submit" disabled={loading} className="btn-primary flex w-full items-center justify-center gap-2">
+            {loading ? "Signing in..." : (
+              <>Sign In <ArrowRight className="h-4 w-4" /></>
+            )}
           </button>
         </form>
-        <p className="text-center text-sm text-muted-foreground">
-          Don&apos;t have an account? <Link to="/signup" className="text-primary hover:underline">Sign up</Link>
+
+        <p className="text-center text-sm" style={{ color: "var(--text-muted)" }}>
+          Don&apos;t have an account?{" "}
+          <Link to="/signup" className="font-medium transition-colors hover:text-white" style={{ color: "var(--accent-primary)" }}>Sign up</Link>
         </p>
       </div>
     </div>

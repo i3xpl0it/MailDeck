@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Send, Sparkles } from "lucide-react";
+import { Send, Sparkles, Zap } from "lucide-react";
 
 export function ComposePage() {
   const [to, setTo] = useState("");
@@ -36,54 +36,66 @@ export function ComposePage() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl p-6">
-      <h1 className="text-xl font-semibold">Compose</h1>
+    <div className="mx-auto max-w-3xl p-6 animate-fade-in">
+      <h1 className="text-xl font-semibold" style={{ color: "var(--text-primary)" }}>Compose</h1>
+
       <div className="mt-6 space-y-4">
         <div>
-          <label htmlFor="to" className="text-sm font-medium">To</label>
+          <label htmlFor="to" className="text-sm font-medium" style={{ color: "var(--text-secondary)" }}>To</label>
           <input
             id="to"
             type="text"
             value={to}
             onChange={(e) => setTo(e.target.value)}
-            className="mt-1 w-full rounded-lg border bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary"
+            className="input-luxe mt-1.5"
             placeholder="recipient@example.com"
           />
         </div>
+
         <div>
-          <label htmlFor="subject" className="text-sm font-medium">Subject</label>
+          <label htmlFor="subject" className="text-sm font-medium" style={{ color: "var(--text-secondary)" }}>Subject</label>
           <input
             id="subject"
             type="text"
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            className="mt-1 w-full rounded-lg border bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary"
+            className="input-luxe mt-1.5"
             placeholder="Email subject"
           />
         </div>
+
         <div>
           <div className="flex items-center justify-between">
-            <label htmlFor="body" className="text-sm font-medium">Body</label>
+            <label htmlFor="body" className="text-sm font-medium" style={{ color: "var(--text-secondary)" }}>Body</label>
             <button
               onClick={handleAiWrite}
               disabled={aiLoading}
-              className="flex items-center gap-1 rounded-lg border px-3 py-1 text-xs font-medium transition-colors hover:bg-accent disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all disabled:opacity-50"
+              style={{
+                background: aiLoading ? "var(--bg-overlay)" : "rgba(124, 58, 237, 0.10)",
+                border: "1px solid rgba(124, 58, 237, 0.20)",
+                color: "var(--accent-primary)",
+              }}
             >
-              <Sparkles className="h-3 w-3" />
-              {aiLoading ? "Writing..." : "AI Write"}
+              {aiLoading ? (
+                <><Zap className="h-3 w-3 animate-pulse" /> Writing...</>
+              ) : (
+                <><Sparkles className="h-3 w-3" /> AI Write</>
+              )}
             </button>
           </div>
           <textarea
             id="body"
             value={body}
             onChange={(e) => setBody(e.target.value)}
-            rows={14}
-            className="mt-1 w-full rounded-lg border bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary"
+            rows={16}
+            className="input-luxe mt-1.5 resize-none"
             placeholder="Write your email..."
           />
         </div>
+
         <div className="flex justify-end">
-          <button className="flex items-center gap-2 rounded-lg bg-primary px-6 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90">
+          <button className="btn-primary inline-flex items-center gap-2">
             <Send className="h-4 w-4" />
             Send
           </button>

@@ -10,6 +10,8 @@ import {
   Server,
   Brain,
   Lock,
+  ArrowRight,
+  Github,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -23,9 +25,9 @@ const features = [
 ];
 
 const steps = [
-  { icon: Server, title: "Deploy", desc: "One command: docker compose up. Works on any server, VPS, or home lab." },
-  { icon: Lock, title: "Connect", desc: "Add your Gmail, Outlook, or IMAP accounts via OAuth or app passwords." },
-  { icon: Brain, title: "Manage", desc: "Read, compose, and reply to all emails from one dashboard with local AI assistance." },
+  { icon: Server, num: "01", title: "Deploy", desc: "One command: docker compose up. Works on any server, VPS, or home lab." },
+  { icon: Lock, num: "02", title: "Connect", desc: "Add your Gmail, Outlook, or IMAP accounts via OAuth or app passwords." },
+  { icon: Brain, num: "03", title: "Manage", desc: "Read, compose, and reply to all emails from one dashboard with local AI assistance." },
 ];
 
 const faqs = [
@@ -40,52 +42,91 @@ export function LandingPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen" style={{ backgroundColor: "var(--bg-base)" }}>
       {/* Nav */}
-      <nav className="border-b">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-          <div className="flex items-center gap-2">
-            <Mail className="h-6 w-6 text-primary" />
-            <span className="text-xl font-bold">MailDeck</span>
+      <nav className="border-b" style={{ borderColor: "var(--border-subtle)" }}>
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg" style={{ background: "var(--accent-gradient)" }}>
+              <Mail className="h-4 w-4 text-white" />
+            </div>
+            <span className="text-lg font-semibold" style={{ color: "var(--text-primary)" }}>MailDeck</span>
           </div>
-          <div className="flex items-center gap-4">
-            <a href="#features" className="hidden text-sm text-muted-foreground hover:text-foreground sm:block">Features</a>
-            <a href="#how-it-works" className="hidden text-sm text-muted-foreground hover:text-foreground sm:block">How It Works</a>
-            <a href="#faq" className="hidden text-sm text-muted-foreground hover:text-foreground sm:block">FAQ</a>
-            <Link to="/login" className="text-sm font-medium text-primary hover:underline">Sign In</Link>
+          <div className="flex items-center gap-6">
+            <a href="#features" className="hidden text-sm font-medium transition-colors hover:text-white sm:block" style={{ color: "var(--text-secondary)" }}>Features</a>
+            <a href="#how-it-works" className="hidden text-sm font-medium transition-colors hover:text-white sm:block" style={{ color: "var(--text-secondary)" }}>How It Works</a>
+            <a href="#faq" className="hidden text-sm font-medium transition-colors hover:text-white sm:block" style={{ color: "var(--text-secondary)" }}>FAQ</a>
+            <Link to="/login" className="text-sm font-medium transition-colors" style={{ color: "var(--accent-primary)" }}>Sign In</Link>
           </div>
         </div>
       </nav>
 
       {/* Hero */}
-      <section className="mx-auto max-w-4xl px-4 py-20 text-center">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-          One inbox. All accounts. <span className="text-primary">Yours forever.</span>
-        </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-          Self-hosted unified email dashboard with local AI writing. Connect Gmail, Outlook, and IMAP accounts. Zero cost. Zero tracking. MIT licensed.
-        </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
-          <Link to="/signup" className="rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90">
-            Get Started
-          </Link>
-          <a href="#features" className="rounded-lg border px-6 py-3 text-sm font-medium transition-colors hover:bg-accent">
-            Learn More
-          </a>
+      <section className="relative overflow-hidden">
+        {/* Background glow effects */}
+        <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2" style={{ width: "800px", height: "600px", background: "radial-gradient(ellipse at center, rgba(124, 58, 237, 0.08) 0%, transparent 70%)" }} />
+        <div className="pointer-events-none absolute right-0 top-20" style={{ width: "400px", height: "400px", background: "radial-gradient(circle, rgba(59, 130, 246, 0.06) 0%, transparent 70%)" }} />
+
+        <div className="relative mx-auto max-w-4xl px-6 pb-20 pt-24 text-center sm:pt-32">
+          {/* Badge */}
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium" style={{ background: "rgba(124, 58, 237, 0.10)", border: "1px solid rgba(124, 58, 237, 0.20)", color: "var(--accent-primary)" }}>
+            <Github className="h-3 w-3" />
+            Open Source & MIT Licensed
+          </div>
+
+          <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl" style={{ color: "var(--text-primary)" }}>
+            One inbox. All accounts.{" "}
+            <span className="text-gradient">Yours forever.</span>
+          </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+            Self-hosted unified email dashboard with local AI writing. Connect Gmail, Outlook, and IMAP accounts. Zero cost. Zero tracking. Complete privacy.
+          </p>
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
+            <Link to="/signup" className="btn-primary inline-flex items-center gap-2">
+              Get Started
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <a href="#features" className="btn-ghost inline-flex items-center gap-2">
+              Learn More
+            </a>
+          </div>
+
+          {/* Terminal preview */}
+          <div className="mx-auto mt-16 max-w-lg animate-slide-up rounded-xl p-px" style={{ background: "linear-gradient(135deg, rgba(124, 58, 237, 0.3), rgba(59, 130, 246, 0.2))" }}>
+            <div className="rounded-xl p-4" style={{ background: "var(--bg-surface)" }}>
+              <div className="mb-3 flex items-center gap-1.5">
+                <div className="h-2.5 w-2.5 rounded-full" style={{ background: "#EF4444" }} />
+                <div className="h-2.5 w-2.5 rounded-full" style={{ background: "#F59E0B" }} />
+                <div className="h-2.5 w-2.5 rounded-full" style={{ background: "#10B981" }} />
+                <span className="ml-2 text-2xs font-mono" style={{ color: "var(--text-muted)" }}>terminal</span>
+              </div>
+              <div className="space-y-1 text-left font-mono text-xs" style={{ color: "var(--text-secondary)" }}>
+                <p><span style={{ color: "var(--success)" }}>$</span> git clone https://github.com/your-username/maildeck</p>
+                <p><span style={{ color: "var(--success)" }}>$</span> cd maildeck && cp .env.example .env</p>
+                <p><span style={{ color: "var(--success)" }}>$</span> docker compose up -d</p>
+                <p className="mt-2" style={{ color: "var(--accent-primary)" }}>✓ MailDeck is running at http://localhost:3000</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Features */}
-      <section id="features" className="border-t bg-muted/30 py-20">
-        <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-center text-3xl font-bold">Everything you need</h2>
-          <p className="mt-2 text-center text-muted-foreground">A complete email management solution that respects your privacy.</p>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <section id="features" className="py-24" style={{ borderTop: "1px solid var(--border-subtle)" }}>
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="text-center">
+            <p className="text-sm font-medium tracking-wider uppercase" style={{ color: "var(--accent-primary)" }}>Features</p>
+            <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl" style={{ color: "var(--text-primary)" }}>Everything you need</h2>
+            <p className="mt-3 text-base" style={{ color: "var(--text-secondary)" }}>A complete email management solution that respects your privacy.</p>
+          </div>
+          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((f) => (
-              <div key={f.title} className="rounded-lg border bg-card p-6 shadow-sm">
-                <f.icon className="h-10 w-10 text-primary" />
-                <h3 className="mt-4 text-lg font-semibold">{f.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{f.desc}</p>
+              <div key={f.title} className="card-luxe group p-6">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg transition-shadow group-hover:shadow-glow-sm" style={{ background: "rgba(124, 58, 237, 0.10)", border: "1px solid rgba(124, 58, 237, 0.15)" }}>
+                  <f.icon className="h-5 w-5" style={{ color: "var(--accent-primary)" }} />
+                </div>
+                <h3 className="mt-4 text-base font-semibold" style={{ color: "var(--text-primary)" }}>{f.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>{f.desc}</p>
               </div>
             ))}
           </div>
@@ -93,18 +134,21 @@ export function LandingPage() {
       </section>
 
       {/* How It Works */}
-      <section id="how-it-works" className="py-20">
-        <div className="mx-auto max-w-4xl px-4">
-          <h2 className="text-center text-3xl font-bold">Up and running in minutes</h2>
-          <div className="mt-12 grid gap-8 sm:grid-cols-3">
-            {steps.map((s, i) => (
+      <section id="how-it-works" className="py-24" style={{ borderTop: "1px solid var(--border-subtle)" }}>
+        <div className="mx-auto max-w-4xl px-6">
+          <div className="text-center">
+            <p className="text-sm font-medium tracking-wider uppercase" style={{ color: "var(--accent-primary)" }}>Get Started</p>
+            <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl" style={{ color: "var(--text-primary)" }}>Up and running in minutes</h2>
+          </div>
+          <div className="mt-16 grid gap-8 sm:grid-cols-3">
+            {steps.map((s) => (
               <div key={s.title} className="text-center">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
-                  <s.icon className="h-6 w-6" />
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl" style={{ background: "rgba(124, 58, 237, 0.08)", border: "1px solid rgba(124, 58, 237, 0.15)" }}>
+                  <s.icon className="h-6 w-6" style={{ color: "var(--accent-primary)" }} />
                 </div>
-                <div className="mt-2 text-xs font-medium text-muted-foreground">Step {i + 1}</div>
-                <h3 className="mt-1 text-lg font-semibold">{s.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{s.desc}</p>
+                <div className="mt-3 font-mono text-2xs font-medium" style={{ color: "var(--text-muted)" }}>{s.num}</div>
+                <h3 className="mt-1 text-lg font-semibold" style={{ color: "var(--text-primary)" }}>{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>{s.desc}</p>
               </div>
             ))}
           </div>
@@ -112,21 +156,27 @@ export function LandingPage() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="border-t bg-muted/30 py-20">
-        <div className="mx-auto max-w-2xl px-4">
-          <h2 className="text-center text-3xl font-bold">Frequently Asked Questions</h2>
-          <div className="mt-12 space-y-2">
+      <section id="faq" className="py-24" style={{ borderTop: "1px solid var(--border-subtle)" }}>
+        <div className="mx-auto max-w-2xl px-6">
+          <div className="text-center">
+            <p className="text-sm font-medium tracking-wider uppercase" style={{ color: "var(--accent-primary)" }}>FAQ</p>
+            <h2 className="mt-3 font-display text-3xl font-bold" style={{ color: "var(--text-primary)" }}>Frequently Asked Questions</h2>
+          </div>
+          <div className="mt-12 space-y-3">
             {faqs.map((faq, i) => (
-              <div key={i} className="rounded-lg border bg-card">
+              <div key={i} className="card-luxe overflow-hidden">
                 <button
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  className="flex w-full items-center justify-between px-4 py-3 text-left text-sm font-medium"
+                  className="flex w-full items-center justify-between px-5 py-4 text-left text-sm font-medium transition-colors"
+                  style={{ color: "var(--text-primary)" }}
                 >
                   {faq.q}
-                  <ChevronDown className={`h-4 w-4 transition-transform ${openFaq === i ? "rotate-180" : ""}`} />
+                  <ChevronDown className={`h-4 w-4 flex-shrink-0 transition-transform duration-200 ${openFaq === i ? "rotate-180" : ""}`} style={{ color: "var(--text-muted)" }} />
                 </button>
                 {openFaq === i && (
-                  <div className="border-t px-4 py-3 text-sm text-muted-foreground">{faq.a}</div>
+                  <div className="animate-fade-in px-5 pb-4 text-sm leading-relaxed" style={{ color: "var(--text-secondary)", borderTop: "1px solid var(--border-subtle)" }}>
+                    <div className="pt-4">{faq.a}</div>
+                  </div>
                 )}
               </div>
             ))}
@@ -135,11 +185,13 @@ export function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t py-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 text-sm text-muted-foreground">
-          <div className="flex items-center gap-2">
-            <Mail className="h-4 w-4" />
-            <span>MailDeck</span>
+      <footer className="py-8" style={{ borderTop: "1px solid var(--border-subtle)" }}>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 text-sm" style={{ color: "var(--text-muted)" }}>
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-6 w-6 items-center justify-center rounded" style={{ background: "var(--accent-gradient)" }}>
+              <Mail className="h-3 w-3 text-white" />
+            </div>
+            <span style={{ color: "var(--text-secondary)" }}>MailDeck</span>
           </div>
           <div>MIT License. Your emails, your server, your rules.</div>
         </div>
