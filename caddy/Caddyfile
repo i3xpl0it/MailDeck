@@ -1,0 +1,36 @@
+{
+	# For local development, use http
+	# For production with a domain, remove this block and use your domain below
+}
+
+:80 {
+	# Frontend
+	handle {
+		reverse_proxy web:3000
+	}
+
+	# API
+	handle /api/* {
+		reverse_proxy api:8080
+	}
+
+	# PocketBase admin (optional — remove in production if not needed)
+	handle /pb/* {
+		reverse_proxy pocketbase:8090
+	}
+}
+
+# Production example (uncomment and replace with your domain):
+# maildeck.example.com {
+# 	handle /api/* {
+# 		reverse_proxy api:8080
+# 	}
+#
+# 	handle /pb/* {
+# 		reverse_proxy pocketbase:8090
+# 	}
+#
+# 	handle {
+# 		reverse_proxy web:3000
+# 	}
+# }
